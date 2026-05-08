@@ -1,0 +1,84 @@
+.breakdown {
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 4px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 80px 52px;
+  align-items: center;
+  gap: 8px;
+}
+
+.rowMeta {
+  display: flex;
+  flex-direction: column;
+}
+
+.rowLabel {
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.rowNote {
+  font-size: 0.68rem;
+  color: #94a3b8;
+}
+
+.barWrap {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 4px;
+  min-width: 4px;
+  transition: width 0.3s ease;
+}
+
+.rowAmount {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+  text-align: right;
+}
+
+.total {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.totalVal {
+  font-size: 1.1rem;
+  color: #6366f1;
+}
+
+.disclaimer {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.4;
+}

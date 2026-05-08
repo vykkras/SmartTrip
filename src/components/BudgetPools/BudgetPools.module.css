@@ -1,0 +1,70 @@
+.section {
+  margin-top: 48px;
+}
+
+.sectionTitle {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 20px;
+}
+
+.pools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.pool {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.poolHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.poolLabel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.poolCount {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.poolDests {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poolDest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.poolEmoji {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.poolName {
+  flex: 1;
+  font-size: 0.85rem;
+  color: #334155;
+}
+
+.poolPrice {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6366f1;
+}
