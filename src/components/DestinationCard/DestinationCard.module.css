@@ -1,60 +1,84 @@
 .card {
-  background: white;
-  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.07);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
   display: flex;
   flex-direction: column;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--border-strong);
 }
 
 .cardSaved {
-  outline: 2px solid #6366f1;
+  border-color: rgba(58, 122, 82, 0.35);
 }
+
+.cardSaved:hover {
+  border-color: var(--green-mid);
+}
+
+/* ── Card image ──────────────────────────────────────── */
 
 .imageWrap {
   position: relative;
-  height: 180px;
+  height: 185px;
   overflow: hidden;
-  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  background: var(--bg-elevated);
 }
 
 .image {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
+  filter: brightness(0.96) saturate(0.95);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
 }
 
 .imageBadges {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 11px;
+  right: 11px;
   display: flex;
   gap: 6px;
+  z-index: 1;
 }
 
 .valueScore {
   padding: 4px 10px;
   border-radius: 20px;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 700;
-  color: white;
-  backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  letter-spacing: 0.03em;
+  line-height: 1.4;
 }
 
 .savedBadge {
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 20px;
-  background: #6366f1;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: white;
+  background: rgba(42, 90, 60, 0.88);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #F7F5F2;
+  backdrop-filter: blur(4px);
+  letter-spacing: 0.04em;
 }
+
+/* ── Card body ───────────────────────────────────────── */
 
 .body {
   padding: 18px 20px;
@@ -72,16 +96,20 @@
 }
 
 .name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #1e293b;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
   margin: 0;
+  line-height: 1.2;
 }
 
 .country {
-  font-size: 0.82rem;
-  color: #94a3b8;
-  margin: 2px 0 0;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin: 4px 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .totalPrice {
@@ -91,32 +119,35 @@
 
 .totalLabel {
   display: block;
-  font-size: 0.7rem;
-  color: #94a3b8;
+  font-size: 0.62rem;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 .totalAmount {
   display: block;
-  font-size: 1.4rem;
-  font-weight: 800;
-  color: #1e293b;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--sand-dark);
   line-height: 1.1;
 }
 
 .perDay {
   display: block;
-  font-size: 0.75rem;
-  color: #64748b;
+  font-size: 0.68rem;
+  color: var(--text-muted);
 }
 
 .tagline {
-  font-size: 0.85rem;
-  color: #475569;
-  line-height: 1.4;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
   margin: 0;
 }
+
+/* ── Status badges ───────────────────────────────────── */
 
 .badges {
   display: flex;
@@ -127,26 +158,30 @@
 .badge {
   padding: 3px 10px;
   border-radius: 20px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 .badgeWarning {
-  background: #fef2f2 !important;
-  color: #dc2626 !important;
-  border: 1px solid #fecaca !important;
+  background: var(--danger-red-bg) !important;
+  color: var(--danger-red) !important;
+  border: 1px solid var(--danger-red-br) !important;
 }
 
+/* ── Warnings & hints ────────────────────────────────── */
+
 .warningBox {
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 0.8rem;
-  color: #92400e;
+  background: var(--danger-red-bg);
+  border: 1px solid var(--danger-red-br);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  font-size: 0.77rem;
+  color: var(--danger-red);
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: flex-start;
+  line-height: 1.45;
 }
 
 .warningIcon {
@@ -154,14 +189,14 @@
 }
 
 .cheaperDates {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 0.8rem;
-  color: #166534;
+  background: var(--perfect-green-bg);
+  border: 1px solid var(--perfect-green-br);
+  border-radius: var(--radius-sm);
+  padding: 9px 13px;
+  font-size: 0.77rem;
+  color: var(--green-dark);
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 
@@ -169,116 +204,139 @@
   flex-shrink: 0;
 }
 
+/* ── Expand button ───────────────────────────────────── */
+
 .expandBtn {
   background: none;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 0.78rem;
-  color: #64748b;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 7px 13px;
+  font-size: 0.74rem;
+  font-family: var(--font-ui);
+  color: var(--text-muted);
   cursor: pointer;
   text-align: left;
-  transition: background 0.15s, border-color 0.15s;
+  transition: all 0.18s;
+  letter-spacing: 0.02em;
 }
 
 .expandBtn:hover {
-  background: #f8fafc;
-  border-color: #94a3b8;
+  border-color: var(--border-strong);
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
 }
 
+/* ── Highlights ──────────────────────────────────────── */
+
 .highlights {
-  background: #f8fafc;
-  border-radius: 8px;
-  padding: 10px 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
 }
 
 .highlightsTitle {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #64748b;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0 0 6px;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
 }
 
 .highlights ul {
   margin: 0;
-  padding-left: 16px;
+  padding-left: 14px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .highlights li {
-  font-size: 0.82rem;
-  color: #475569;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
 }
 
 .visa {
-  font-size: 0.8rem;
-  color: #64748b;
+  font-size: 0.76rem;
+  color: var(--text-muted);
   margin: 0;
 }
+
+.visa strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ── Type tags ───────────────────────────────────────── */
 
 .types {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 4px;
+  gap: 5px;
+  margin-top: 2px;
 }
 
 .typeTag {
   padding: 2px 10px;
-  background: #f1f5f9;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
   border-radius: 20px;
-  font-size: 0.72rem;
-  color: #64748b;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
 }
+
+/* ── Actions ─────────────────────────────────────────── */
 
 .actions {
   display: flex;
   gap: 8px;
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: 6px;
 }
 
 .bookBtn {
   flex: 1;
   padding: 10px 16px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: white;
-  border-radius: 10px;
-  font-size: 0.85rem;
-  font-weight: 700;
+  background: var(--green-dark);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
   text-decoration: none;
   text-align: center;
-  transition: opacity 0.15s;
+  transition: background 0.18s, transform 0.15s;
+  letter-spacing: 0.04em;
 }
 
 .bookBtn:hover {
-  opacity: 0.88;
+  background: #1F4530;
+  transform: translateY(-1px);
 }
 
 .saveBtn {
   padding: 10px 16px;
-  border: 2px solid #e2e8f0;
-  border-radius: 10px;
-  background: white;
-  color: #64748b;
-  font-size: 0.85rem;
-  font-weight: 600;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 400;
+  font-family: var(--font-ui);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.18s;
   white-space: nowrap;
 }
 
 .saveBtn:hover {
-  border-color: #6366f1;
-  color: #6366f1;
+  border-color: var(--green-mid);
+  color: var(--green-dark);
+  background: var(--green-faint);
 }
 
 .saveBtnActive {
-  border-color: #6366f1;
-  background: #eef2ff;
-  color: #6366f1;
+  border-color: var(--green-mid);
+  background: var(--green-faint);
+  color: var(--green-dark);
 }

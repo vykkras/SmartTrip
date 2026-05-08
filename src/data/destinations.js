@@ -1152,15 +1152,15 @@ export function getMonthIndex(dateStr) {
 }
 
 export const CROWD_LABELS = {
-  1: { label: "Low season", color: "#22c55e", icon: "✓" },
-  2: { label: "Moderate", color: "#f59e0b", icon: "~" },
-  3: { label: "High season", color: "#f97316", icon: "!" },
-  4: { label: "Extreme crowds", color: "#ef4444", icon: "!!" },
+  1: { label: "Low season",     color: "#3D9970", icon: "✓" },
+  2: { label: "Moderate",       color: "#8A7A60", icon: "~" },
+  3: { label: "High tourism",   color: "#C8841A", icon: "!" },
+  4: { label: "Peak crowds",    color: "#B84040", icon: "!!" },
 };
 
 export const WEATHER_LABELS = {
-  1: { label: "Poor weather", color: "#94a3b8", icon: "☁" },
-  2: { label: "Fair weather", color: "#60a5fa", icon: "⛅" },
-  3: { label: "Good weather", color: "#34d399", icon: "🌤" },
-  4: { label: "Excellent weather", color: "#fbbf24", icon: "☀" },
+  1: { label: "Poor weather",      color: "#B84040", icon: "☁" },
+  2: { label: "Fair weather",      color: "#7A8A9A", icon: "⛅" },
+  3: { label: "Good weather",      color: "#3D9970", icon: "🌤" },
+  4: { label: "Perfect season",    color: "#2A5A3C", icon: "☀" },
 };

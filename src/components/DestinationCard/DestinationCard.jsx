@@ -12,8 +12,12 @@ export default function DestinationCard({ destination, searchParams, onSave, isS
   const weather = WEATHER_LABELS[weatherLevel];
   const cheaperDates = getCheaperDates(destination, searchParams);
 
-  const scoreColor =
-    valueScore >= 8 ? "#22c55e" : valueScore >= 6 ? "#f59e0b" : "#ef4444";
+  const scoreStyle =
+    valueScore >= 8
+      ? { background: "rgba(42,90,60,0.88)", color: "#F7F5F2" }
+      : valueScore >= 6
+      ? { background: "rgba(200,132,26,0.88)", color: "#F7F5F2" }
+      : { background: "rgba(184,64,64,0.88)", color: "#F7F5F2" };
 
   return (
     <div className={`${styles.card} ${isSaved ? styles.cardSaved : ""}`}>
@@ -28,7 +32,7 @@ export default function DestinationCard({ destination, searchParams, onSave, isS
           }}
         />
         <div className={styles.imageBadges}>
-          <span className={styles.valueScore} style={{ background: scoreColor }}>
+          <span className={styles.valueScore} style={scoreStyle}>
             {valueScore.toFixed(1)} ★
           </span>
           {isSaved && <span className={styles.savedBadge}>Saved</span>}
