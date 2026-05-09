@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AIRPORTS, TRIP_TYPES } from "../../data/destinations";
+import { getNearbyCheaperAirports } from "../../utils/budgetCalculator";
 import styles from "./SearchForm.module.css";
 
 const today = new Date().toISOString().split("T")[0];
@@ -34,6 +35,8 @@ export default function SearchForm({ onSearch, loading }) {
       nights: Number(form.nights),
     });
   }
+
+  const nearbyCheaper = getNearbyCheaperAirports(form.departureAirport, AIRPORTS);
 
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
@@ -87,6 +90,25 @@ export default function SearchForm({ onSearch, loading }) {
           />
         </div>
       </div>
+
+      {nearbyCheaper.length > 0 && (
+        <div className={styles.nearbyHint}>
+          <span className={styles.nearbyLabel}>Nearby & cheaper:</span>
+          <div className={styles.nearbyChips}>
+            {nearbyCheaper.map(({ code, name, distanceKm, savingsPct }) => (
+              <button
+                key={code}
+                type="button"
+                className={styles.nearbyChip}
+                onClick={() => set("departureAirport", code)}
+              >
+                <span className={styles.nearbyCode}>{code}</span>
+                <span className={styles.nearbyMeta}>{name} · {distanceKm} km · −{savingsPct}% flights</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className={styles.typesSection}>
         <label className={styles.typesLabel}>

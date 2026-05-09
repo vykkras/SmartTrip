@@ -78,6 +78,72 @@
   background-color: var(--bg-input);
 }
 
+/* ── Nearby cheaper airports ─────────────────────────── */
+
+.nearbyHint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--perfect-green-bg);
+  border: 1px solid var(--perfect-green-br);
+  border-radius: var(--radius-md);
+}
+
+.nearbyLabel {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nearbyChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.nearbyChip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border: 1px solid var(--perfect-green-br);
+  border-radius: 20px;
+  background: var(--bg-surface);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+
+.nearbyChip:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.nearbyChip:hover .nearbyCode,
+.nearbyChip:hover .nearbyMeta {
+  color: var(--text-on-dark);
+}
+
+.nearbyCode {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  letter-spacing: 0.04em;
+  transition: color 0.18s;
+}
+
+.nearbyMeta {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  transition: color 0.18s;
+}
+
 /* ── Trip type chips ─────────────────────────────────── */
 
 .typesSection {

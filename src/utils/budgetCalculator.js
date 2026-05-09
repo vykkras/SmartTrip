@@ -136,6 +136,38 @@ export function getCheaperDates(destination, params, maxShift = 3) {
   return results.sort((a, b) => b.savings - a.savings).slice(0, 2);
 }
 
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * (Math.PI / 180);
+  const dLng = (lng2 - lng1) * (Math.PI / 180);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * (Math.PI / 180)) *
+    Math.cos(lat2 * (Math.PI / 180)) *
+    Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.asin(Math.sqrt(a));
+}
+
+export function getNearbyCheaperAirports(selectedCode, airports, thresholdKm = 400) {
+  const selected = airports[selectedCode];
+  if (!selected?.lat) return [];
+
+  return Object.entries(airports)
+    .filter(([code, info]) => {
+      if (code === selectedCode) return false;
+      if (!info.lat || info.multiplier >= selected.multiplier) return false;
+      return haversineKm(selected.lat, selected.lng, info.lat, info.lng) <= thresholdKm;
+    })
+    .map(([code, info]) => ({
+      code,
+      name: info.name,
+      distanceKm: Math.round(haversineKm(selected.lat, selected.lng, info.lat, info.lng)),
+      savingsPct: Math.round(((selected.multiplier - info.multiplier) / selected.multiplier) * 100),
+    }))
+    .sort((a, b) => b.savingsPct - a.savingsPct)
+    .slice(0, 3);
+}
+
 export function getBudgetPools(destinations, params) {
   const pools = [
     { label: "Under €300", max: 300 },

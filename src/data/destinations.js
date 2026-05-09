@@ -3,20 +3,70 @@
 // All costs in EUR, per person, for typical mid-range traveler
 
 export const AIRPORTS = {
-  MAD: { name: "Madrid", region: "west-eu", multiplier: 1.0 },
-  BCN: { name: "Barcelona", region: "west-eu", multiplier: 1.0 },
-  LIS: { name: "Lisbon", region: "west-eu", multiplier: 1.05 },
-  CDG: { name: "Paris", region: "west-eu", multiplier: 0.95 },
-  AMS: { name: "Amsterdam", region: "north-eu", multiplier: 0.9 },
-  LHR: { name: "London", region: "north-eu", multiplier: 0.88 },
-  FCO: { name: "Rome", region: "south-eu", multiplier: 1.0 },
-  MUC: { name: "Munich", region: "central-eu", multiplier: 0.9 },
-  WAW: { name: "Warsaw", region: "east-eu", multiplier: 1.05 },
-  BUD: { name: "Budapest", region: "east-eu", multiplier: 1.05 },
-  ATH: { name: "Athens", region: "south-eu", multiplier: 1.0 },
-  DXB: { name: "Dubai", region: "gulf", multiplier: 1.2 },
-  JFK: { name: "New York", region: "north-am", multiplier: 1.3 },
-  GRU: { name: "São Paulo", region: "south-am", multiplier: 1.4 },
+  // ── Main hubs ────────────────────────────────────────
+  MAD: { name: "Madrid",      region: "west-eu",    multiplier: 1.00, lat: 40.4936, lng: -3.5668 },
+  BCN: { name: "Barcelona",   region: "west-eu",    multiplier: 1.00, lat: 41.2974, lng:  2.0833 },
+  LIS: { name: "Lisbon",      region: "west-eu",    multiplier: 1.05, lat: 38.7813, lng: -9.1359 },
+  CDG: { name: "Paris CDG",   region: "west-eu",    multiplier: 0.95, lat: 49.0097, lng:  2.5479 },
+  AMS: { name: "Amsterdam",   region: "north-eu",   multiplier: 0.90, lat: 52.3105, lng:  4.7683 },
+  LHR: { name: "London",      region: "north-eu",   multiplier: 0.88, lat: 51.4700, lng: -0.4543 },
+  FCO: { name: "Rome FCO",    region: "south-eu",   multiplier: 1.00, lat: 41.7999, lng: 12.2462 },
+  MUC: { name: "Munich",      region: "central-eu", multiplier: 0.90, lat: 48.3537, lng: 11.7750 },
+  WAW: { name: "Warsaw",      region: "east-eu",    multiplier: 1.05, lat: 52.1657, lng: 20.9671 },
+  BUD: { name: "Budapest",    region: "east-eu",    multiplier: 1.05, lat: 47.4369, lng: 19.2556 },
+  ATH: { name: "Athens",      region: "south-eu",   multiplier: 1.00, lat: 37.9364, lng: 23.9445 },
+  DXB: { name: "Dubai",       region: "gulf",       multiplier: 1.20, lat: 25.2532, lng: 55.3657 },
+  JFK: { name: "New York",    region: "north-am",   multiplier: 1.30, lat: 40.6413, lng: -73.7781 },
+  GRU: { name: "São Paulo",   region: "south-am",   multiplier: 1.40, lat: -23.4356, lng: -46.4731 },
+
+  // ── UK budget alternatives (near LHR) ────────────────
+  STN: { name: "London Stansted", region: "north-eu", multiplier: 0.80, lat: 51.8850, lng:  0.2350 },
+  LGW: { name: "London Gatwick",  region: "north-eu", multiplier: 0.84, lat: 51.1481, lng: -0.1903 },
+  LTN: { name: "London Luton",    region: "north-eu", multiplier: 0.82, lat: 51.8747, lng: -0.3683 },
+  MAN: { name: "Manchester",      region: "north-eu", multiplier: 0.91, lat: 53.3537, lng: -2.2750 },
+  BHX: { name: "Birmingham",      region: "north-eu", multiplier: 0.93, lat: 52.4539, lng: -1.7480 },
+
+  // ── France budget alternatives (near CDG) ────────────
+  ORY: { name: "Paris Orly",   region: "west-eu", multiplier: 0.93, lat: 48.7233, lng: 2.3794 },
+  BVA: { name: "Paris Beauvais", region: "west-eu", multiplier: 0.81, lat: 49.4544, lng: 2.1128 },
+  LYS: { name: "Lyon",         region: "west-eu", multiplier: 0.97, lat: 45.7256, lng: 5.0811 },
+  NCE: { name: "Nice",         region: "west-eu", multiplier: 1.02, lat: 43.6584, lng: 7.2159 },
+
+  // ── Spain budget alternatives (near MAD / BCN) ───────
+  VLC: { name: "Valencia",  region: "west-eu", multiplier: 0.95, lat: 39.4893, lng: -0.4816 },
+  AGP: { name: "Málaga",    region: "west-eu", multiplier: 0.93, lat: 36.6749, lng: -4.4991 },
+  GRO: { name: "Girona",    region: "west-eu", multiplier: 0.85, lat: 41.9011, lng:  2.7605 },
+  REU: { name: "Reus",      region: "west-eu", multiplier: 0.88, lat: 41.1474, lng:  1.1672 },
+  SVQ: { name: "Seville",   region: "west-eu", multiplier: 0.98, lat: 37.4180, lng: -5.8931 },
+
+  // ── Portugal alternatives (near LIS) ─────────────────
+  OPO: { name: "Porto", region: "west-eu", multiplier: 0.97, lat: 41.2481, lng: -8.6814 },
+
+  // ── Italy budget alternatives (near FCO) ─────────────
+  CIA: { name: "Rome Ciampino",  region: "south-eu", multiplier: 0.84, lat: 41.7994, lng: 12.5949 },
+  PSA: { name: "Pisa",           region: "south-eu", multiplier: 0.90, lat: 43.6836, lng: 10.3927 },
+  NAP: { name: "Naples",         region: "south-eu", multiplier: 0.97, lat: 40.8860, lng: 14.2908 },
+  BGY: { name: "Milan Bergamo",  region: "south-eu", multiplier: 0.83, lat: 45.6739, lng:  9.7042 },
+  MXP: { name: "Milan Malpensa", region: "south-eu", multiplier: 0.94, lat: 45.6306, lng:  8.7281 },
+
+  // ── Germany hubs ─────────────────────────────────────
+  FRA: { name: "Frankfurt", region: "central-eu", multiplier: 0.87, lat: 50.0379, lng: 8.5622 },
+  BER: { name: "Berlin",    region: "central-eu", multiplier: 0.92, lat: 52.3667, lng: 13.5033 },
+  DUS: { name: "Düsseldorf", region: "central-eu", multiplier: 0.93, lat: 51.2895, lng: 6.7668 },
+
+  // ── Benelux alternatives (near AMS) ──────────────────
+  EIN: { name: "Eindhoven",       region: "north-eu", multiplier: 0.82, lat: 51.4501, lng: 5.3745 },
+  CRL: { name: "Brussels South",  region: "west-eu",  multiplier: 0.82, lat: 50.4592, lng: 4.4532 },
+  BRU: { name: "Brussels",        region: "west-eu",  multiplier: 0.92, lat: 50.9010, lng: 4.4844 },
+
+  // ── Eastern Europe alternatives ───────────────────────
+  VIE: { name: "Vienna",  region: "central-eu", multiplier: 0.92, lat: 48.1103, lng: 16.5697 },
+  PRG: { name: "Prague",  region: "east-eu",    multiplier: 0.90, lat: 50.1008, lng: 14.2600 },
+  KRK: { name: "Krakow",  region: "east-eu",    multiplier: 0.88, lat: 50.0777, lng: 19.7848 },
+
+  // ── Nordics ───────────────────────────────────────────
+  CPH: { name: "Copenhagen", region: "north-eu", multiplier: 0.95, lat: 55.6180, lng: 12.6560 },
+  ARN: { name: "Stockholm",  region: "north-eu", multiplier: 0.97, lat: 59.6519, lng: 17.9186 },
 };
 
 export const TRIP_TYPES = [
